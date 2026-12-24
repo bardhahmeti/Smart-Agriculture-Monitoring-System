@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sensorsPage = document.getElementById("sensorsPage");
     const measurementsPage = document.getElementById("measurementsPage");
     const alertsPage = document.getElementById("alertsPage");
+    const reportsPage = document.getElementById("reportsPage");
     const comingSoonPage = document.getElementById("comingSoonPage");
 
     const pageTitle = document.getElementById("pageTitle");
@@ -42,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sensorsPage.hidden = true;
             measurementsPage.hidden = true;
             alertsPage.hidden = true;
+            reportsPage.hidden = true;
             comingSoonPage.hidden = true;
 
             // Update page title
@@ -71,6 +73,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 pageDescription.textContent =
                     "Monitor and manage agricultural system alerts";
+
+            } else if (page === "reports") {
+                reportsPage.hidden = false;
+
+                pageDescription.textContent =
+                    "Generate statistical reports from sensor measurements";
 
             } else {
 
