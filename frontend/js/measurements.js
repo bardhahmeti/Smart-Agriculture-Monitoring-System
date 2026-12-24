@@ -274,6 +274,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         renderMeasurements();
+        // Notify other modules that a measurement was created
+
+        document.dispatchEvent(
+            new CustomEvent("measurementCreated", {
+                detail: measurement
+            })
+        );
 
         measurementFormContainer.hidden = true;
 

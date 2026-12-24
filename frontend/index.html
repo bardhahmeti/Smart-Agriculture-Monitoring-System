@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/sensors.css">
     <link rel="stylesheet" href="css/measurements.css">
+    <link rel="stylesheet" href="css/alerts.css">
 </head>
 
 <body>
@@ -358,6 +359,76 @@
 
             </section>
             <!-- END MEASUREMENTS PAGE -->
+
+            <!-- ALERT MANAGEMENT PAGE -->
+            <section id="alertsPage" class="alerts-page" hidden>
+
+                <div class="section-header">
+                    <h2>Alert Management</h2>
+                    <p>Monitor and manage agricultural system alerts</p>
+                </div>
+
+                <!-- ALERT STATISTICS -->
+                <div class="alert-stats-grid">
+
+                    <div class="alert-stat-card">
+                        <h3>Total Alerts</h3>
+                        <p id="totalAlertsCount">0</p>
+                    </div>
+
+                    <div class="alert-stat-card">
+                        <h3>Active Alerts</h3>
+                        <p id="activeAlertsCount">0</p>
+                    </div>
+
+                    <div class="alert-stat-card">
+                        <h3>Resolved Alerts</h3>
+                        <p id="resolvedAlertsCount">0</p>
+                    </div>
+
+                </div>
+
+                <!-- ALERT FILTER -->
+                <div class="alert-toolbar">
+
+                    <label for="alertStatusFilter">Filter by Status</label>
+
+                    <select id="alertStatusFilter">
+                        <option value="all">All Alerts</option>
+                        <option value="Active">Active</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                </div>
+
+                <!-- ALERT TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="alert-table">
+
+                        <thead>
+                            <tr>
+                                <th>Alert ID</th>
+                                <th>Sensor</th>
+                                <th>Alert Type</th>
+                                <th>Message</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th>Timestamp</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alertTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="alertFeedback" role="status" aria-live="polite"></p>
+
+            </section>
+            <!-- END ALERT MANAGEMENT PAGE -->
             <!-- UPCOMING PAGES -->
             <section id="comingSoonPage" hidden>
                 <div class="condition-card">
@@ -374,6 +445,7 @@
     <script src="js/dashboard.js"></script>
     <script src="js/sensors.js"></script>
     <script src="js/measurements.js"></script>
+    <script src="js/alerts.js"></script>
     <script src="js/app.js"></script>
 
 </body>
