@@ -1,0 +1,194 @@
+/* =========================================
+   SMART AGRICULTURE MONITORING SYSTEM
+   Environmental Measurements Styles
+========================================= */
+
+/* Measurements Page */
+
+.measurements-page {
+    width: 100%;
+}
+
+/* Measurement Toolbar */
+
+.measurement-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.measurement-toolbar button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.measurement-toolbar button:hover {
+    background: #1b5e20;
+}
+
+.measurement-toolbar select {
+    padding: 12px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    background: white;
+    color: #263238;
+    font-size: 14px;
+    min-width: 200px;
+}
+
+/* Measurements Table */
+
+.measurement-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.measurement-table thead {
+    background: #e8f5e9;
+}
+
+.measurement-table th {
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2e7d32;
+    border-bottom: 2px solid #c8e6c9;
+}
+
+.measurement-table td {
+    padding: 15px;
+    font-size: 14px;
+    color: #455a64;
+    border-bottom: 1px solid #eceff1;
+}
+
+.measurement-table tbody tr:hover {
+    background: #f1f8e9;
+}
+
+.measurement-table button {
+    padding: 8px 12px;
+    font-size: 13px;
+    margin: 3px;
+}
+
+/* Measurement Form */
+
+.measurement-form-container {
+    margin-top: 25px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.measurement-form-container h3 {
+    color: #2e7d32;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.measurement-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.measurement-form-container label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #455a64;
+}
+
+.measurement-form-container input,
+.measurement-form-container select {
+    padding: 12px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: #263238;
+}
+
+.measurement-form-container input:focus,
+.measurement-form-container select:focus {
+    border-color: #2e7d32;
+    outline: 2px solid rgba(46, 125, 50, 0.15);
+}
+
+/* Form Actions */
+
+.measurement-form-container .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.measurement-form-container .form-actions button {
+    padding: 12px 20px;
+}
+
+#cancelMeasurementBtn {
+    background: #607d8b;
+}
+
+#cancelMeasurementBtn:hover {
+    background: #455a64;
+}
+
+/* Feedback Messages */
+
+#measurementFeedback {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+/* Empty Table Message */
+
+.measurement-empty {
+    text-align: center;
+    padding: 30px;
+    color: #78909c;
+    font-style: italic;
+}
+
+/* Responsive Measurements */
+
+@media (max-width: 700px) {
+    .measurement-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .measurement-toolbar button,
+    .measurement-toolbar select {
+        width: 100%;
+    }
+
+    .measurement-form-container {
+        padding: 20px;
+    }
+
+    .measurement-form-container .form-actions {
+        flex-direction: column;
+    }
+
+    .measurement-form-container .form-actions button {
+        width: 100%;
+    }
+}

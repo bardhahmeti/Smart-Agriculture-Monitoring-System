@@ -1,10 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  
+
     // Navigation between application pages
 
     const dashboardContent = document.getElementById("dashboardContent");
     const sensorsPage = document.getElementById("sensorsPage");
+    const measurementsPage = document.getElementById("measurementsPage");
     const comingSoonPage = document.getElementById("comingSoonPage");
 
     const pageTitle = document.getElementById("pageTitle");
@@ -38,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Hide all pages
             dashboardContent.hidden = true;
             sensorsPage.hidden = true;
+            measurementsPage.hidden = true;
             comingSoonPage.hidden = true;
 
             // Update page title
@@ -51,11 +53,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Monitor your farm environmental conditions";
 
             } else if (page === "sensors") {
-
                 sensorsPage.hidden = false;
 
                 pageDescription.textContent =
                     "Register and manage agricultural sensors";
+
+            } else if (page === "measurements") {
+                measurementsPage.hidden = false;
+
+                pageDescription.textContent =
+                    "Record and monitor environmental measurements";
 
             } else {
 

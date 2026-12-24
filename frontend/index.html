@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/sensors.css">
+    <link rel="stylesheet" href="css/measurements.css">
 </head>
 
 <body>
@@ -271,6 +272,92 @@
             </section>
             <!-- END SENSOR MANAGEMENT PAGE -->
 
+            <!-- MEASUREMENTS PAGE -->
+            <section id="measurementsPage" class="measurements-page" hidden>
+
+                <div class="section-header">
+                    <h2>Environmental Measurements</h2>
+                    <p>Record and monitor agricultural sensor measurements</p>
+                </div>
+
+                <!-- MEASUREMENT TOOLBAR -->
+                <div class="measurement-toolbar">
+
+                    <button id="addMeasurementBtn" type="button">
+                        + Add Measurement
+                    </button>
+
+                    <select id="measurementSensorFilter" aria-label="Filter measurements by sensor">
+                        <option value="all">All Sensors</option>
+                    </select>
+
+                </div>
+
+                <!-- MEASUREMENTS TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="measurement-table">
+
+                        <thead>
+                            <tr>
+                                <th>Measurement ID</th>
+                                <th>Sensor</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Unit</th>
+                                <th>Timestamp</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="measurementTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- MEASUREMENT FORM -->
+                <div id="measurementFormContainer" class="measurement-form-container" hidden>
+
+                    <form id="measurementForm">
+
+                        <h3>Add New Measurement</h3>
+
+                        <label for="measurementSensor">Select Sensor</label>
+
+                        <select id="measurementSensor" required>
+                            <option value="">Select a sensor</option>
+                        </select>
+
+                        <label for="measurementValue">Measurement Value</label>
+
+                        <input id="measurementValue" type="number" step="any" required
+                            placeholder="Enter measurement value">
+
+                        <label for="measurementTimestamp">Date and Time</label>
+
+                        <input id="measurementTimestamp" type="datetime-local" required>
+
+                        <div class="form-actions">
+
+                            <button type="submit">
+                                Save Measurement
+                            </button>
+
+                            <button id="cancelMeasurementBtn" type="button">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <p id="measurementFeedback" role="status" aria-live="polite"></p>
+
+            </section>
+            <!-- END MEASUREMENTS PAGE -->
             <!-- UPCOMING PAGES -->
             <section id="comingSoonPage" hidden>
                 <div class="condition-card">
@@ -286,6 +373,7 @@
     <script src="js/storage.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/sensors.js"></script>
+    <script src="js/measurements.js"></script>
     <script src="js/app.js"></script>
 
 </body>
