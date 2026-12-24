@@ -1,0 +1,115 @@
+/* Dashboard Statistics */
+
+.stats-grid,
+.conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card,
+.condition-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: #78909c;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+}
+
+.status-online {
+    color: #2e7d32;
+}
+
+/* Environmental Conditions */
+
+.section-header {
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    color: #78909c;
+    font-size: 14px;
+}
+
+.condition-card h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.condition-value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.condition-card span {
+    font-size: 13px;
+    color: #78909c;
+}
+
+/* Recent Alerts */
+
+.alerts-section {
+    margin-top: 10px;
+}
+
+.alert-item {
+    background: white;
+    padding: 18px 20px;
+    border-left: 5px solid #f57c00;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.alert-item strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.alert-item p {
+    color: #607d8b;
+    font-size: 14px;
+}
+
+/* Responsive Dashboard */
+
+@media (max-width: 1100px) {
+    .stats-grid,
+    .conditions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .stats-grid,
+    .conditions-grid {
+        grid-template-columns: 1fr;
+    }
+}
