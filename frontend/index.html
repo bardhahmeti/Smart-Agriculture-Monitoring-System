@@ -4,33 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Smart Agriculture Monitoring System</title>
+    <title>Smart Agriculture Dashboard</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Smart Agriculture Monitoring System</h1>
-        <p>Intelligent Agricultural Monitoring Dashboard</p>
-    </header>
+<div class="app-container">
 
-    <main>
-        <section class="welcome-card">
-            <h2>Welcome to Smart Agriculture</h2>
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🌱 SmartAgri</h2>
+            <p>Monitoring System</p>
+        </div>
 
-            <p>
-                Monitor environmental conditions,
-                sensor measurements, alerts,
-                and agricultural reports.
-            </p>
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a>
+            <a href="#" class="nav-link" data-page="sensors">🌡 Sensors</a>
+            <a href="#" class="nav-link" data-page="measurements">📈 Measurements</a>
+            <a href="#" class="nav-link" data-page="alerts">🚨 Alerts</a>
+            <a href="#" class="nav-link" data-page="reports">📋 Reports</a>
+            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+        </nav>
 
-            <button id="startButton" type="button">
-                Get Started
-            </button>
+        <div class="sidebar-footer">
+            <p>Smart Agriculture</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor your farm environmental conditions</p>
+            </div>
+
+            <div class="user-profile">
+                <span>👤 Administrator</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">🌡</div>
+                <div>
+                    <p>Total Sensors</p>
+                    <h2 id="totalSensors">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div>
+                    <p>Total Measurements</p>
+                    <h2 id="totalMeasurements">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚨</div>
+                <div>
+                    <p>Active Alerts</p>
+                    <h2 id="activeAlerts">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div>
+                    <p>System Status</p>
+                    <h2 class="status-online">Online</h2>
+                </div>
+            </div>
+
         </section>
-    </main>
 
-    <script src="js/app.js"></script>
+        <section class="section-header">
+            <h2>Environmental Conditions</h2>
+            <p>Latest sensor readings</p>
+        </section>
+
+        <section class="conditions-grid">
+
+            <div class="condition-card">
+                <h3>🌡 Temperature</h3>
+                <p class="condition-value" id="temperature">-- °C</p>
+                <span>Current temperature</span>
+            </div>
+
+            <div class="condition-card">
+                <h3>💧 Air Humidity</h3>
+                <p class="condition-value" id="humidity">-- %</p>
+                <span>Air humidity level</span>
+            </div>
+
+            <div class="condition-card">
+                <h3>🌱 Soil Moisture</h3>
+                <p class="condition-value" id="soilMoisture">-- %</p>
+                <span>Soil moisture level</span>
+            </div>
+
+            <div class="condition-card">
+                <h3>🚰 Water Level</h3>
+                <p class="condition-value" id="waterLevel">-- %</p>
+                <span>Water tank level</span>
+            </div>
+
+        </section>
+
+        <section class="alerts-section">
+            <div class="section-header">
+                <h2>Recent Alerts</h2>
+                <p>Latest system notifications</p>
+            </div>
+
+            <div id="alertsContainer"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
 </body>
 </html>
