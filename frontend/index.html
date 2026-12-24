@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,125 +9,280 @@
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<div class="app-container">
+    <div class="app-container">
 
-    <aside class="sidebar">
-        <div class="logo">
-            <h2>🌱 SmartAgri</h2>
-            <p>Monitoring System</p>
-        </div>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <nav>
-            <a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a>
-            <a href="#" class="nav-link" data-page="sensors">🌡 Sensors</a>
-            <a href="#" class="nav-link" data-page="measurements">📈 Measurements</a>
-            <a href="#" class="nav-link" data-page="alerts">🚨 Alerts</a>
-            <a href="#" class="nav-link" data-page="reports">📋 Reports</a>
-            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <p>Smart Agriculture</p>
-            <small>Version 1.0</small>
-        </div>
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h1>Dashboard Overview</h1>
-                <p>Monitor your farm environmental conditions</p>
+            <div class="logo">
+                <h2>🌱 SmartAgri</h2>
+                <p>Monitoring System</p>
             </div>
 
-            <div class="user-profile">
-                <span>👤 Administrator</span>
+            <nav aria-label="Main navigation">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    📊 Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-page="sensors">
+                    🌡 Sensors
+                </a>
+
+                <a href="#" class="nav-link" data-page="measurements">
+                    📈 Measurements
+                </a>
+
+                <a href="#" class="nav-link" data-page="alerts">
+                    🚨 Alerts
+                </a>
+
+                <a href="#" class="nav-link" data-page="reports">
+                    📋 Reports
+                </a>
+
+                <a href="#" class="nav-link" data-page="settings">
+                    ⚙ Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Smart Agriculture</p>
+                <small>Frontend Prototype</small>
             </div>
-        </header>
 
-        <section class="stats-grid">
+        </aside>
 
-            <div class="stat-card">
-                <div class="stat-icon">🌡</div>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
                 <div>
-                    <p>Total Sensors</p>
-                    <h2 id="totalSensors">0</h2>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="pageDescription">
+                        Monitor your farm environmental conditions
+                    </p>
                 </div>
-            </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">📊</div>
-                <div>
-                    <p>Total Measurements</p>
-                    <h2 id="totalMeasurements">0</h2>
+                <div class="user-profile">
+                    <span>👤 Administrator (Demo)</span>
                 </div>
-            </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">🚨</div>
-                <div>
-                    <p>Active Alerts</p>
-                    <h2 id="activeAlerts">0</h2>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <div id="dashboardContent">
+
+                <!-- STATISTICS -->
+                <section class="stats-grid" aria-label="Dashboard statistics">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌡</div>
+
+                        <div>
+                            <p>Total Sensors</p>
+                            <h2 id="totalSensors">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+
+                        <div>
+                            <p>Total Measurements</p>
+                            <h2 id="totalMeasurements">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+
+                        <div>
+                            <p>Active Alerts</p>
+                            <h2 id="activeAlerts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+
+                        <div>
+                            <p>System Status</p>
+                            <h2 class="status-online">Demo</h2>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ENVIRONMENTAL CONDITIONS -->
+                <section aria-labelledby="conditionsTitle">
+
+                    <div class="section-header">
+                        <h2 id="conditionsTitle">Environmental Conditions</h2>
+                        <p>Demonstration sensor readings</p>
+                    </div>
+
+                    <div class="conditions-grid">
+
+                        <div class="condition-card">
+                            <h3>🌡 Temperature</h3>
+                            <p class="condition-value" id="temperature">-- °C</p>
+                            <span>Current temperature</span>
+                        </div>
+
+                        <div class="condition-card">
+                            <h3>💧 Air Humidity</h3>
+                            <p class="condition-value" id="humidity">-- %</p>
+                            <span>Air humidity level</span>
+                        </div>
+
+                        <div class="condition-card">
+                            <h3>🌱 Soil Moisture</h3>
+                            <p class="condition-value" id="soilMoisture">-- %</p>
+                            <span>Soil moisture level</span>
+                        </div>
+
+                        <div class="condition-card">
+                            <h3>🚰 Water Level</h3>
+                            <p class="condition-value" id="waterLevel">-- %</p>
+                            <span>Water tank level</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- RECENT ALERTS -->
+                <section class="alerts-section">
+
+                    <div class="section-header">
+                        <h2>Recent Alerts</h2>
+                        <p>Demonstration system notifications</p>
+                    </div>
+
+                    <div id="alertsContainer"></div>
+
+                </section>
+
+            </div>
+            <!-- END DASHBOARD PAGE -->
+
+
+            <!-- SENSOR MANAGEMENT PAGE -->
+            <section id="sensorsPage" class="sensors-page" hidden>
+
+                <div class="section-header">
+                    <h2>Sensor Management</h2>
+                    <p>Register and manage agricultural sensors</p>
                 </div>
-            </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">✅</div>
-                <div>
-                    <p>System Status</p>
-                    <h2 class="status-online">Online</h2>
+                <!-- SENSOR TOOLBAR -->
+                <div class="sensor-toolbar">
+
+                    <button id="addSensorBtn" type="button">
+                        + Add Sensor
+                    </button>
+
+                    <select id="sensorFilter" aria-label="Filter sensors by type">
+                        <option value="all">All Sensor Types</option>
+                        <option value="Temperature">Temperature</option>
+                        <option value="Air Humidity">Air Humidity</option>
+                        <option value="Soil Moisture">Soil Moisture</option>
+                        <option value="Water Level">Water Level</option>
+                    </select>
+
                 </div>
-            </div>
 
-        </section>
+                <!-- SENSOR TABLE -->
+                <div class="table-wrapper">
 
-        <section class="section-header">
-            <h2>Environmental Conditions</h2>
-            <p>Latest sensor readings</p>
-        </section>
+                    <table class="sensor-table">
 
-        <section class="conditions-grid">
+                        <thead>
+                            <tr>
+                                <th>Sensor ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
 
-            <div class="condition-card">
-                <h3>🌡 Temperature</h3>
-                <p class="condition-value" id="temperature">-- °C</p>
-                <span>Current temperature</span>
-            </div>
+                        <tbody id="sensorTableBody"></tbody>
 
-            <div class="condition-card">
-                <h3>💧 Air Humidity</h3>
-                <p class="condition-value" id="humidity">-- %</p>
-                <span>Air humidity level</span>
-            </div>
+                    </table>
 
-            <div class="condition-card">
-                <h3>🌱 Soil Moisture</h3>
-                <p class="condition-value" id="soilMoisture">-- %</p>
-                <span>Soil moisture level</span>
-            </div>
+                </div>
 
-            <div class="condition-card">
-                <h3>🚰 Water Level</h3>
-                <p class="condition-value" id="waterLevel">-- %</p>
-                <span>Water tank level</span>
-            </div>
+                <!-- SENSOR FORM -->
+                <div id="sensorFormContainer" class="sensor-form-container" hidden>
 
-        </section>
+                    <form id="sensorForm">
 
-        <section class="alerts-section">
-            <div class="section-header">
-                <h2>Recent Alerts</h2>
-                <p>Latest system notifications</p>
-            </div>
+                        <h3 id="sensorFormTitle">Add Sensor</h3>
 
-            <div id="alertsContainer"></div>
-        </section>
+                        <input type="hidden" id="sensorId">
 
-    </main>
-</div>
+                        <label for="sensorName">Sensor Name</label>
+                        <input id="sensorName" type="text" required maxlength="80">
 
-<script src="js/app.js"></script>
+                        <label for="sensorType">Sensor Type</label>
+                        <select id="sensorType" required>
+                            <option value="Temperature">Temperature</option>
+                            <option value="Air Humidity">Air Humidity</option>
+                            <option value="Soil Moisture">Soil Moisture</option>
+                            <option value="Water Level">Water Level</option>
+                        </select>
+
+                        <label for="sensorLocation">Location</label>
+                        <input id="sensorLocation" type="text" required maxlength="100">
+
+                        <label for="sensorStatus">Status</label>
+                        <select id="sensorStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                        <div class="form-actions">
+
+                            <button type="submit">
+                                Save Sensor
+                            </button>
+
+                            <button id="cancelSensorBtn" type="button">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <p id="sensorFeedback" role="status" aria-live="polite"></p>
+
+            </section>
+            <!-- END SENSOR MANAGEMENT PAGE -->
+
+            <!-- UPCOMING PAGES -->
+            <section id="comingSoonPage" hidden>
+                <div class="condition-card">
+                    <h2 id="comingSoonTitle">Coming Soon</h2>
+                    <p>This feature will be implemented in an upcoming step.</p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
 </body>
+
 </html>
