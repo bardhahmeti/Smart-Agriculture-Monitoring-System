@@ -114,18 +114,44 @@ document.addEventListener("DOMContentLoaded", () => {
     // Update statistics
 
     function updateReportStatistics(measurements) {
+
         reportTotal.textContent = measurements.length;
 
-        if (measurements.length === 0) {
-            reportMin.textContent = "--";
-            reportMax.textContent = "--";
-            reportAverage.textContent = "--";
+        const selectedSensor = reportSensor.value;
+
+        // Do not combine measurements from different sensors
+        if (selectedSensor === "all") {
+
+            reportMin.textContent = "N/A";
+            reportMax.textContent = "N/A";
+            reportAverage.textContent = "N/A";
+
             return;
         }
 
-        const values = measurements.map(
-            measurement => Number(measurement.value)
-        );
+        // No measurements available
+        if (measurements.length === 0) {
+
+            reportMin.textContent = "--";
+            reportMax.textContent = "--";
+            reportAverage.textContent = "--";
+
+            return;
+        }
+
+        // Extract valid numeric values
+        const values = measurements
+            .map(measurement => Number(measurement.value))
+            .filter(value => Number.isFinite(value));
+
+        if (values.length === 0) {
+
+            reportMin.textContent = "--";
+            reportMax.textContent = "--";
+            reportAverage.textContent = "--";
+
+            return;
+        }
 
         const min = Math.min(...values);
         const max = Math.max(...values);
@@ -218,8 +244,18 @@ document.addEventListener("DOMContentLoaded", () => {
         updateReportStatistics(filtered);
         renderReportTable(filtered);
 
-        reportFeedback.textContent =
-            `Report generated successfully. ${filtered.length} measurements found.`;
+        if (sensorId === "all") {
+
+            reportFeedback.textContent =
+                `Report generated successfully. ${filtered.length} measurements found. ` +
+                "Select a specific sensor to view minimum, maximum and average values.";
+
+        } else {
+
+            reportFeedback.textContent =
+                `Report generated successfully. ${filtered.length} measurements found.`;
+
+        }
     }
 
     // Event listeners

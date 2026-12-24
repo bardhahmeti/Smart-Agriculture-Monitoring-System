@@ -3,81 +3,113 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Demonstration data
-    // Backend integration will be implemented later.
+    const MEASUREMENTS_KEY = "smartAgricultureMeasurements";
+    const ALERTS_KEY = "smartAgricultureAlerts";
 
-    const dashboardData = {
-        totalSensors: 12,
-        totalMeasurements: 1250,
-        activeAlerts: 3,
+    function readStoredArray(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : [];
+        } catch (error) {
+            console.error(`Unable to load ${key}:`, error);
+            return [];
+        }
+    }
 
-        temperature: 24.5,
-        humidity: 65,
-        soilMoisture: 42,
-        waterLevel: 78,
+    function updateDashboard() {
+        const sensors = loadSensors();
+        const measurements = readStoredArray(MEASUREMENTS_KEY);
+        const alerts = readStoredArray(ALERTS_KEY);
 
-        alerts: [
-            {
-                title: "Low Soil Moisture",
-                message: "Soil moisture is below the recommended level."
+        const activeAlerts = alerts.filter(
+            alert => alert.status === "Active"
+        );
+
+        document.getElementById("totalSensors").textContent =
+            sensors.length;
+
+        document.getElementById("totalMeasurements").textContent =
+            measurements.length;
+
+        document.getElementById("activeAlerts").textContent =
+            activeAlerts.length;
+
+        const sensorTypes = {
+            "Temperature": {
+                elementId: "temperature",
+                unit: "°C"
             },
-            {
-                title: "High Temperature",
-                message: "Temperature exceeded the configured threshold."
+            "Air Humidity": {
+                elementId: "humidity",
+                unit: "%"
             },
-            {
-                title: "Low Water Level",
-                message: "Water tank level requires attention."
+            "Soil Moisture": {
+                elementId: "soilMoisture",
+                unit: "%"
+            },
+            "Water Level": {
+                elementId: "waterLevel",
+                unit: "%"
             }
-        ]
-    };
+        };
 
-    // Dashboard statistics
+        Object.values(sensorTypes).forEach(config => {
+            document.getElementById(config.elementId).textContent =
+                `-- ${config.unit}`;
+        });
 
-    document.getElementById("totalSensors").textContent =
-        dashboardData.totalSensors;
+        const sortedMeasurements = [...measurements].sort(
+            (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+        );
 
-    document.getElementById("totalMeasurements").textContent =
-        dashboardData.totalMeasurements;
+        Object.entries(sensorTypes).forEach(([type, config]) => {
+            const latest = sortedMeasurements.find(
+                measurement => measurement.sensorType === type
+            );
 
-    document.getElementById("activeAlerts").textContent =
-        dashboardData.activeAlerts;
+            if (latest) {
+                document.getElementById(config.elementId).textContent =
+                    `${latest.value} ${config.unit}`;
+            }
+        });
 
-    // Environmental conditions
+        const alertsContainer = document.getElementById("alertsContainer");
+        alertsContainer.replaceChildren();
 
-    document.getElementById("temperature").textContent =
-        dashboardData.temperature + " °C";
+        const recentAlerts = [...alerts]
+            .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+            .slice(0, 5);
 
-    document.getElementById("humidity").textContent =
-        dashboardData.humidity + " %";
+        if (recentAlerts.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No alerts recorded.";
+            alertsContainer.appendChild(message);
+        } else {
+            recentAlerts.forEach(alert => {
+                const alertElement = document.createElement("div");
+                alertElement.className = "alert-item";
 
-    document.getElementById("soilMoisture").textContent =
-        dashboardData.soilMoisture + " %";
+                const title = document.createElement("strong");
+                title.textContent = alert.title;
 
-    document.getElementById("waterLevel").textContent =
-        dashboardData.waterLevel + " %";
+                const message = document.createElement("p");
+                message.textContent =
+                    `${alert.message} Status: ${alert.status}`;
 
-    // Recent alerts
+                alertElement.append(title, message);
+                alertsContainer.appendChild(alertElement);
+            });
+        }
+    }
 
-    const alertsContainer = document.getElementById("alertsContainer");
+    // Update when returning to Dashboard
+    document.querySelector('[data-page="dashboard"]')
+        .addEventListener("click", updateDashboard);
 
-    alertsContainer.replaceChildren();
+    // Update when storage changes in another browser tab
+    window.addEventListener("storage", updateDashboard);
 
-    dashboardData.alerts.forEach(alert => {
-
-        const alertElement = document.createElement("div");
-        alertElement.className = "alert-item";
-
-        const title = document.createElement("strong");
-        title.textContent = alert.title;
-
-        const message = document.createElement("p");
-        message.textContent = alert.message;
-
-        alertElement.appendChild(title);
-        alertElement.appendChild(message);
-
-        alertsContainer.appendChild(alertElement);
-    });
+    // Initial dashboard rendering
+    updateDashboard();
 
 });
