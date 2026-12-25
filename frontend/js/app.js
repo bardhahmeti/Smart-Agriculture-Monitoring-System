@@ -1,98 +1,128 @@
+// Smart Agriculture Monitoring System
+// Main Application Navigation
+
 document.addEventListener("DOMContentLoaded", () => {
 
-
-    // Navigation between application pages
-
-    const dashboardContent = document.getElementById("dashboardContent");
-    const sensorsPage = document.getElementById("sensorsPage");
-    const measurementsPage = document.getElementById("measurementsPage");
-    const alertsPage = document.getElementById("alertsPage");
-    const reportsPage = document.getElementById("reportsPage");
+    const pageContainer = document.getElementById("pageContainer");
     const comingSoonPage = document.getElementById("comingSoonPage");
 
     const pageTitle = document.getElementById("pageTitle");
     const pageDescription = document.getElementById("pageDescription");
+
     const comingSoonTitle = document.getElementById("comingSoonTitle");
 
-    const pageNames = {
-        dashboard: "Dashboard Overview",
-        sensors: "Sensor Management",
-        measurements: "Measurements",
-        alerts: "Alerts",
-        reports: "Reports",
-        settings: "Settings"
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    const pageConfig = {
+        dashboard: {
+            title: "Dashboard Overview",
+            description: "Monitor your farm environmental conditions",
+            module: Dashboard
+        },
+
+        sensors: {
+            title: "Sensor Management",
+            description: "Register and manage agricultural sensors",
+            module: Sensors
+        },
+
+        measurements: {
+            title: "Environmental Measurements",
+            description: "Record and monitor environmental measurements",
+            module: Measurements
+        },
+
+        alerts: {
+            title: "Alert Management",
+            description: "Monitor and manage agricultural system alerts",
+            module: Alerts
+        },
+
+        reports: {
+            title: "Statistical Reports",
+            description: "Generate statistical reports from sensor measurements",
+            module: Reports
+        }
     };
 
-    document.querySelectorAll(".nav-link").forEach(link => {
+    let navigationId = 0;
 
-        link.addEventListener("click", event => {
+    async function navigateTo(pageName) {
 
-            event.preventDefault();
+        const currentNavigation = ++navigationId;
 
-            const page = link.dataset.page;
-
-            // Update active navigation
-            document.querySelectorAll(".nav-link").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            link.classList.add("active");
-
-            // Hide all pages
-            dashboardContent.hidden = true;
-            sensorsPage.hidden = true;
-            measurementsPage.hidden = true;
-            alertsPage.hidden = true;
-            reportsPage.hidden = true;
-            comingSoonPage.hidden = true;
-
-            // Update page title
-            pageTitle.textContent = pageNames[page] || "Dashboard";
-
-            if (page === "dashboard") {
-
-                dashboardContent.hidden = false;
-
-                pageDescription.textContent =
-                    "Monitor your farm environmental conditions";
-
-            } else if (page === "sensors") {
-                sensorsPage.hidden = false;
-
-                pageDescription.textContent =
-                    "Register and manage agricultural sensors";
-
-            } else if (page === "measurements") {
-                measurementsPage.hidden = false;
-
-                pageDescription.textContent =
-                    "Record and monitor environmental measurements";
-
-            } else if (page === "alerts") {
-                alertsPage.hidden = false;
-
-                pageDescription.textContent =
-                    "Monitor and manage agricultural system alerts";
-
-            } else if (page === "reports") {
-                reportsPage.hidden = false;
-
-                pageDescription.textContent =
-                    "Generate statistical reports from sensor measurements";
-
-            } else {
-
-                comingSoonPage.hidden = false;
-
-                comingSoonTitle.textContent =
-                    pageNames[page] + " - Coming Soon";
-
-                pageDescription.textContent =
-                    "This functionality will be implemented soon.";
-            }
-
+        // Update active sidebar link
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.dataset.page === pageName
+            );
         });
 
+        // Hide previous content
+        pageContainer.hidden = true;
+        comingSoonPage.hidden = true;
+
+        // Handle pages that are not implemented yet
+        if (!pageConfig[pageName]) {
+
+            PageLoader.cancel();
+
+            pageTitle.textContent =
+                pageName.charAt(0).toUpperCase() + pageName.slice(1);
+
+            pageDescription.textContent =
+                "This functionality will be implemented soon.";
+
+            comingSoonTitle.textContent =
+                "Coming Soon";
+
+            comingSoonPage.hidden = false;
+
+            return;
+        }
+
+        const config = pageConfig[pageName];
+
+        pageTitle.textContent = config.title;
+        pageDescription.textContent = config.description;
+
+        // Load HTML dynamically
+        const success = await PageLoader.loadPage(
+            pageName,
+            "pageContainer"
+        );
+
+        // Ignore outdated navigation
+        if (currentNavigation !== navigationId) {
+            return;
+        }
+
+        if (!success) {
+            pageContainer.textContent =
+                "Unable to load this page. Please try again.";
+
+            pageContainer.hidden = false;
+            return;
+        }
+
+        // Show loaded page
+        pageContainer.hidden = false;
+
+        // Initialize corresponding module
+        config.module.init();
+    }
+
+    // Sidebar navigation
+    navLinks.forEach(link => {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+
+            navigateTo(link.dataset.page);
+        });
     });
+
+    // Load Dashboard when application starts
+    navigateTo("dashboard");
 
 });

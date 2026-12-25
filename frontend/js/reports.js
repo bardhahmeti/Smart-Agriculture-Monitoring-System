@@ -1,7 +1,9 @@
 // Smart Agriculture Monitoring System
 // Statistical Reports Management
 
-document.addEventListener("DOMContentLoaded", () => {
+const Reports = {
+
+    init() {
 
     const MEASUREMENTS_KEY = "smartAgricultureMeasurements";
 
@@ -264,16 +266,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Refresh sensor options when user opens Reports
 
-    document.querySelectorAll('[data-page="reports"]').forEach(link => {
-        link.addEventListener("click", () => {
-            loadReportSensors();
-        });
-    });
-
     // Initial state
 
-    loadReportSensors();
-    updateReportStatistics([]);
-    renderReportTable([]);
+        loadReportSensors();
+        updateReportStatistics([]);
+        renderReportTable([]);
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (document.getElementById("reportsPage")) {
+        Reports.init();
+    }
 
 });

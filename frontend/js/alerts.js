@@ -1,20 +1,11 @@
 // Smart Agriculture Monitoring System
-// Alert Management - Frontend Prototype
+// Alert Management and Event Processing
 
-document.addEventListener("DOMContentLoaded", () => {
+const Alerts = {
 
-    const ALERTS_KEY = "smartAgricultureAlerts";
+    STORAGE_KEY: "smartAgricultureAlerts",
 
-    const alertTableBody = document.getElementById("alertTableBody");
-    const alertStatusFilter = document.getElementById("alertStatusFilter");
-    const alertFeedback = document.getElementById("alertFeedback");
-
-    const totalAlertsCount = document.getElementById("totalAlertsCount");
-    const activeAlertsCount = document.getElementById("activeAlertsCount");
-    const resolvedAlertsCount = document.getElementById("resolvedAlertsCount");
-
-    // Demonstration thresholds
-    const thresholds = {
+    thresholds: {
         "Temperature": {
             limit: 35,
             condition: "above",
@@ -35,30 +26,26 @@ document.addEventListener("DOMContentLoaded", () => {
             condition: "below",
             title: "Low Water Level"
         }
-    };
+    },
 
-    let alerts = [];
+    loadAlerts() {
+        try {
+            const stored = JSON.parse(
+                localStorage.getItem(this.STORAGE_KEY) || "[]"
+            );
 
-    // Load alerts
+            return Array.isArray(stored) ? stored : [];
 
-    try {
-        const stored = JSON.parse(
-            localStorage.getItem(ALERTS_KEY) || "[]"
-        );
+        } catch (error) {
+            console.error("Error loading alerts:", error);
+            return [];
+        }
+    },
 
-        alerts = Array.isArray(stored) ? stored : [];
-
-    } catch (error) {
-        console.error("Error loading alerts:", error);
-        alerts = [];
-    }
-
-    // Save alerts
-
-    function saveAlerts() {
+    saveAlerts(alerts) {
         try {
             localStorage.setItem(
-                ALERTS_KEY,
+                this.STORAGE_KEY,
                 JSON.stringify(alerts)
             );
 
@@ -66,176 +53,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("Error saving alerts:", error);
-
-            alertFeedback.textContent =
-                "Unable to save alerts.";
-
             return false;
         }
-    }
+    },
 
-    // Update statistics
+    // Process measurement events independently of the UI
 
-    function updateAlertStatistics() {
-        const active = alerts.filter(
-            alert => alert.status === "Active"
-        ).length;
-
-        const resolved = alerts.filter(
-            alert => alert.status === "Resolved"
-        ).length;
-
-        totalAlertsCount.textContent = alerts.length;
-        activeAlertsCount.textContent = active;
-        resolvedAlertsCount.textContent = resolved;
-    }
-
-    // Render alerts table
-
-    function renderAlerts() {
-        alertTableBody.replaceChildren();
-
-        const filter = alertStatusFilter.value;
-
-        const filteredAlerts = alerts.filter(alert =>
-            filter === "all" || alert.status === filter
-        );
-
-        if (filteredAlerts.length === 0) {
-            const row = alertTableBody.insertRow();
-            const cell = row.insertCell();
-
-            cell.colSpan = 8;
-            cell.className = "alert-empty";
-            cell.textContent = "No alerts found.";
-
-            updateAlertStatistics();
-            return;
-        }
-
-        filteredAlerts.forEach(alert => {
-            const row = alertTableBody.insertRow();
-
-            const values = [
-                alert.id,
-                alert.sensorName,
-                alert.title,
-                alert.message,
-                `${alert.value} ${alert.unit}`
-            ];
-
-            values.forEach((value, index) => {
-                const cell = row.insertCell();
-                cell.textContent = value;
-
-                if (index === 2) {
-                    cell.className = "alert-type";
-                }
-            });
-
-            const statusCell = row.insertCell();
-            const statusBadge = document.createElement("span");
-
-            statusBadge.className =
-                "alert-status " + alert.status.toLowerCase();
-
-            statusBadge.textContent = alert.status;
-            statusCell.appendChild(statusBadge);
-
-            const timestampCell = row.insertCell();
-            timestampCell.textContent =
-                new Date(alert.timestamp).toLocaleString();
-
-            const actionsCell = row.insertCell();
-
-            if (alert.status === "Active") {
-                const resolveButton = document.createElement("button");
-
-                resolveButton.type = "button";
-                resolveButton.textContent = "Resolve";
-                resolveButton.className = "resolve-alert-btn";
-
-                resolveButton.addEventListener("click", () => {
-                    resolveAlert(alert.id);
-                });
-
-                actionsCell.appendChild(resolveButton);
-            }
-
-            const deleteButton = document.createElement("button");
-
-            deleteButton.type = "button";
-            deleteButton.textContent = "Delete";
-            deleteButton.className = "delete-alert-btn";
-
-            deleteButton.addEventListener("click", () => {
-                deleteAlert(alert.id);
-            });
-
-            actionsCell.appendChild(deleteButton);
-        });
-
-        updateAlertStatistics();
-    }
-
-    // Resolve alert
-
-    function resolveAlert(id) {
-        const alert = alerts.find(item => item.id === id);
-
-        if (!alert) return;
-
-        const previousStatus = alert.status;
-        alert.status = "Resolved";
-
-        if (!saveAlerts()) {
-            alert.status = previousStatus;
-            return;
-        }
-
-        renderAlerts();
-
-        alertFeedback.textContent =
-            "Alert resolved successfully.";
-    }
-
-    // Delete alert
-
-    function deleteAlert(id) {
-        if (!confirm("Are you sure you want to delete this alert?")) {
-            return;
-        }
-
-        const previousAlerts = alerts;
-
-        alerts = alerts.filter(alert => alert.id !== id);
-
-        if (!saveAlerts()) {
-            alerts = previousAlerts;
-            return;
-        }
-
-        renderAlerts();
-
-        alertFeedback.textContent =
-            "Alert deleted successfully.";
-    }
-
-    // Generate alert from measurement
-
-    function generateAlert(measurement) {
-        const rule = thresholds[measurement.sensorType];
+    generateAlert(measurement) {
+        const rule = this.thresholds[measurement.sensorType];
 
         if (!rule) return;
 
         const value = Number(measurement.value);
 
-        const thresholdExceeded =
-            rule.condition === "above"
-                ? value > rule.limit
-                : value < rule.limit;
+        if (!Number.isFinite(value)) return;
 
-        if (!thresholdExceeded) return;
+        const exceeded = rule.condition === "above"
+            ? value > rule.limit
+            : value < rule.limit;
+
+        if (!exceeded) return;
+
+        const alerts = this.loadAlerts();
+
+        // Prevent duplicate alerts for the same measurement
+        const exists = alerts.some(
+            alert => alert.measurementId === measurement.id
+        );
+
+        if (exists) return;
 
         const newAlert = {
             id: crypto.randomUUID(),
@@ -254,26 +100,205 @@ document.addEventListener("DOMContentLoaded", () => {
 
         alerts.push(newAlert);
 
-        if (!saveAlerts()) {
-            alerts.pop();
+        if (this.saveAlerts(alerts)) {
+            this.refreshUI();
+        }
+    },
+
+    // Register event listener only once
+
+    startEventListener() {
+        if (this.listenerStarted) return;
+
+        document.addEventListener("measurementCreated", event => {
+            this.generateAlert(event.detail);
+        });
+
+        this.listenerStarted = true;
+    },
+
+    // Initialize UI after HTML is available
+
+    init() {
+        const alertTableBody = document.getElementById("alertTableBody");
+        const alertStatusFilter = document.getElementById("alertStatusFilter");
+        const alertFeedback = document.getElementById("alertFeedback");
+
+        if (!alertTableBody || !alertStatusFilter || !alertFeedback) {
             return;
         }
 
-        renderAlerts();
+        // Prevent duplicate listeners on the same filter element
+        if (!alertStatusFilter.dataset.initialized) {
+            alertStatusFilter.addEventListener("change", () => {
+                this.renderAlerts();
+            });
+
+            alertStatusFilter.dataset.initialized = "true";
+        }
+
+        this.renderAlerts();
+    },
+
+    // Update UI only when it exists
+
+    refreshUI() {
+        if (document.getElementById("alertTableBody")) {
+            this.renderAlerts();
+        }
+    },
+
+    updateStatistics(alerts) {
+        const total = document.getElementById("totalAlertsCount");
+        const active = document.getElementById("activeAlertsCount");
+        const resolved = document.getElementById("resolvedAlertsCount");
+
+        if (!total || !active || !resolved) return;
+
+        total.textContent = alerts.length;
+
+        active.textContent = alerts.filter(
+            alert => alert.status === "Active"
+        ).length;
+
+        resolved.textContent = alerts.filter(
+            alert => alert.status === "Resolved"
+        ).length;
+    },
+
+    renderAlerts() {
+        const tableBody = document.getElementById("alertTableBody");
+        const statusFilter = document.getElementById("alertStatusFilter");
+
+        if (!tableBody || !statusFilter) return;
+
+        const alerts = this.loadAlerts();
+
+        tableBody.replaceChildren();
+
+        const filtered = alerts.filter(alert =>
+            statusFilter.value === "all" ||
+            alert.status === statusFilter.value
+        );
+
+        if (filtered.length === 0) {
+            const row = tableBody.insertRow();
+            const cell = row.insertCell();
+
+            cell.colSpan = 8;
+            cell.className = "alert-empty";
+            cell.textContent = "No alerts found.";
+
+            this.updateStatistics(alerts);
+            return;
+        }
+
+        filtered.forEach(alert => {
+            const row = tableBody.insertRow();
+
+            const values = [
+                alert.id,
+                alert.sensorName,
+                alert.title,
+                alert.message,
+                `${alert.value} ${alert.unit}`
+            ];
+
+            values.forEach(value => {
+                const cell = row.insertCell();
+                cell.textContent = value;
+            });
+
+            const statusCell = row.insertCell();
+            const badge = document.createElement("span");
+
+            badge.className =
+                "alert-status " + alert.status.toLowerCase();
+
+            badge.textContent = alert.status;
+            statusCell.appendChild(badge);
+
+            const timestampCell = row.insertCell();
+            timestampCell.textContent =
+                new Date(alert.timestamp).toLocaleString();
+
+            const actionsCell = row.insertCell();
+
+            if (alert.status === "Active") {
+                const resolveButton = document.createElement("button");
+
+                resolveButton.type = "button";
+                resolveButton.textContent = "Resolve";
+                resolveButton.className = "resolve-alert-btn";
+
+                resolveButton.addEventListener("click", () => {
+                    this.resolveAlert(alert.id);
+                });
+
+                actionsCell.appendChild(resolveButton);
+            }
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-alert-btn";
+
+            deleteButton.addEventListener("click", () => {
+                this.deleteAlert(alert.id);
+            });
+
+            actionsCell.appendChild(deleteButton);
+        });
+
+        this.updateStatistics(alerts);
+    },
+
+    resolveAlert(id) {
+        const alerts = this.loadAlerts();
+        const alert = alerts.find(item => item.id === id);
+
+        if (!alert) return;
+
+        alert.status = "Resolved";
+
+        if (this.saveAlerts(alerts)) {
+            this.renderAlerts();
+
+            const feedback = document.getElementById("alertFeedback");
+
+            if (feedback) {
+                feedback.textContent =
+                    "Alert resolved successfully.";
+            }
+        }
+    },
+
+    deleteAlert(id) {
+        if (!confirm("Are you sure you want to delete this alert?")) {
+            return;
+        }
+
+        const alerts = this.loadAlerts();
+        const filtered = alerts.filter(alert => alert.id !== id);
+
+        if (this.saveAlerts(filtered)) {
+            this.renderAlerts();
+
+            const feedback = document.getElementById("alertFeedback");
+
+            if (feedback) {
+                feedback.textContent =
+                    "Alert deleted successfully.";
+            }
+        }
     }
+};
 
-    // Listen for new measurements
+// Start event processing independently of page navigation
+Alerts.startEventListener();
 
-    document.addEventListener("measurementCreated", event => {
-        generateAlert(event.detail);
-    });
-
-    // Filter alerts
-
-    alertStatusFilter.addEventListener("change", renderAlerts);
-
-    // Initial rendering
-
-    renderAlerts();
-
+// Initialize existing Alerts UI when DOM is ready
+document.addEventListener("DOMContentLoaded", () => {
+    Alerts.init();
 });

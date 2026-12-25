@@ -1,0 +1,98 @@
+  <!-- REPORTS PAGE -->
+            <section id="reportsPage" class="reports-page">
+
+                <div class="section-header">
+                    <h2>Statistical Reports</h2>
+                    <p>Generate agricultural sensor measurement reports</p>
+                </div>
+
+                <!-- REPORT CONTROLS -->
+                <div class="report-controls">
+
+                    <div class="report-control-group">
+                        <label for="reportType">Report Type</label>
+
+                        <select id="reportType">
+                            <option value="daily">Daily Report</option>
+                            <option value="weekly">Weekly Report</option>
+                            <option value="monthly">Monthly Report</option>
+                        </select>
+                    </div>
+
+                    <div class="report-control-group">
+                        <label for="reportSensor">Select Sensor</label>
+
+                        <select id="reportSensor">
+                            <option value="all">All Sensors</option>
+                        </select>
+                    </div>
+
+                    <div class="report-control-group">
+                        <label for="reportDate">Reference Date</label>
+
+                        <input id="reportDate" type="date">
+                    </div>
+
+                    <div class="report-control-group">
+                        <button id="generateReportBtn" type="button">
+                            Generate Report
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- REPORT STATISTICS -->
+                <div class="report-stats-grid">
+
+                    <div class="report-stat-card">
+                        <h3>Total Measurements</h3>
+                        <p id="reportTotal">0</p>
+                    </div>
+
+                    <div class="report-stat-card">
+                        <h3>Minimum Value</h3>
+                        <p id="reportMin">--</p>
+                    </div>
+
+                    <div class="report-stat-card">
+                        <h3>Maximum Value</h3>
+                        <p id="reportMax">--</p>
+                    </div>
+
+                    <div class="report-stat-card">
+                        <h3>Average Value</h3>
+                        <p id="reportAverage">--</p>
+                    </div>
+
+                </div>
+
+                <!-- REPORT RESULTS -->
+                <div class="section-header">
+                    <h2>Report Results</h2>
+                    <p>Measurements included in the selected report</p>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="report-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sensor</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Unit</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="reportFeedback" role="status" aria-live="polite"></p>
+
+            </section>
+            <!-- END REPORTS PAGE -->

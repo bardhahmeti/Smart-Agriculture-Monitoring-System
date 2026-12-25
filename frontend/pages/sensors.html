@@ -1,0 +1,98 @@
+
+
+            <!-- SENSOR MANAGEMENT PAGE -->
+            <section id="sensorsPage" class="sensors-page">
+
+                <div class="section-header">
+                    <h2>Sensor Management</h2>
+                    <p>Register and manage agricultural sensors</p>
+                </div>
+
+                <!-- SENSOR TOOLBAR -->
+                <div class="sensor-toolbar">
+
+                    <button id="addSensorBtn" type="button">
+                        + Add Sensor
+                    </button>
+
+                    <select id="sensorFilter" aria-label="Filter sensors by type">
+                        <option value="all">All Sensor Types</option>
+                        <option value="Temperature">Temperature</option>
+                        <option value="Air Humidity">Air Humidity</option>
+                        <option value="Soil Moisture">Soil Moisture</option>
+                        <option value="Water Level">Water Level</option>
+                    </select>
+
+                </div>
+
+                <!-- SENSOR TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="sensor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sensor ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sensorTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- SENSOR FORM -->
+                <div id="sensorFormContainer" class="sensor-form-container" hidden>
+
+                    <form id="sensorForm">
+
+                        <h3 id="sensorFormTitle">Add Sensor</h3>
+
+                        <input type="hidden" id="sensorId">
+
+                        <label for="sensorName">Sensor Name</label>
+                        <input id="sensorName" type="text" required maxlength="80">
+
+                        <label for="sensorType">Sensor Type</label>
+                        <select id="sensorType" required>
+                            <option value="Temperature">Temperature</option>
+                            <option value="Air Humidity">Air Humidity</option>
+                            <option value="Soil Moisture">Soil Moisture</option>
+                            <option value="Water Level">Water Level</option>
+                        </select>
+
+                        <label for="sensorLocation">Location</label>
+                        <input id="sensorLocation" type="text" required maxlength="100">
+
+                        <label for="sensorStatus">Status</label>
+                        <select id="sensorStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                        <div class="form-actions">
+
+                            <button type="submit">
+                                Save Sensor
+                            </button>
+
+                            <button id="cancelSensorBtn" type="button">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <p id="sensorFeedback" role="status" aria-live="polite"></p>
+
+            </section>
+            <!-- END SENSOR MANAGEMENT PAGE -->

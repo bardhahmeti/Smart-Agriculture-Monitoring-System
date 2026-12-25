@@ -1,12 +1,13 @@
 // Smart Agriculture Monitoring System
 // Dashboard Management
 
-document.addEventListener("DOMContentLoaded", () => {
+const Dashboard = {
 
-    const MEASUREMENTS_KEY = "smartAgricultureMeasurements";
-    const ALERTS_KEY = "smartAgricultureAlerts";
+    init() {
+        this.update();
+    },
 
-    function readStoredArray(key) {
+    readStoredArray(key) {
         try {
             const data = JSON.parse(localStorage.getItem(key) || "[]");
             return Array.isArray(data) ? data : [];
@@ -14,12 +15,24 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error(`Unable to load ${key}:`, error);
             return [];
         }
-    }
+    },
 
-    function updateDashboard() {
+    update() {
+        const dashboardContent = document.getElementById("dashboardContent");
+
+        if (!dashboardContent) {
+            return;
+        }
+
         const sensors = loadSensors();
-        const measurements = readStoredArray(MEASUREMENTS_KEY);
-        const alerts = readStoredArray(ALERTS_KEY);
+
+        const measurements = this.readStoredArray(
+            "smartAgricultureMeasurements"
+        );
+
+        const alerts = this.readStoredArray(
+            "smartAgricultureAlerts"
+        );
 
         const activeAlerts = alerts.filter(
             alert => alert.status === "Active"
@@ -101,15 +114,14 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
     }
+};
 
-    // Update when returning to Dashboard
-    document.querySelector('[data-page="dashboard"]')
-        .addEventListener("click", updateDashboard);
+// Initialize when the initial HTML document is ready
+document.addEventListener("DOMContentLoaded", () => {
+    Dashboard.init();
+});
 
-    // Update when storage changes in another browser tab
-    window.addEventListener("storage", updateDashboard);
-
-    // Initial dashboard rendering
-    updateDashboard();
-
+// Refresh when storage changes in another browser tab
+window.addEventListener("storage", () => {
+    Dashboard.update();
 });

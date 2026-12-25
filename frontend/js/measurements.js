@@ -1,7 +1,9 @@
 // Smart Agriculture Monitoring System
 // Environmental Measurements Management
 
-document.addEventListener("DOMContentLoaded", () => {
+const Measurements = {
+
+    init() {
 
     const MEASUREMENTS_KEY = "smartAgricultureMeasurements";
 
@@ -297,7 +299,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial rendering
 
-    loadAvailableSensors();
-    renderMeasurements();
+        loadAvailableSensors();
+        renderMeasurements();
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (document.getElementById("measurementsPage")) {
+        Measurements.init();
+    }
 
 });

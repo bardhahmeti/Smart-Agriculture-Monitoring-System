@@ -1,0 +1,97 @@
+
+            <!-- DASHBOARD PAGE -->
+            <div id="dashboardContent">
+
+                <!-- STATISTICS -->
+                <section class="stats-grid" aria-label="Dashboard statistics">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌡</div>
+
+                        <div>
+                            <p>Total Sensors</p>
+                            <h2 id="totalSensors">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+
+                        <div>
+                            <p>Total Measurements</p>
+                            <h2 id="totalMeasurements">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+
+                        <div>
+                            <p>Active Alerts</p>
+                            <h2 id="activeAlerts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+
+                        <div>
+                            <p>System Status</p>
+                            <h2 class="status-online">Demo</h2>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ENVIRONMENTAL CONDITIONS -->
+                <section aria-labelledby="conditionsTitle">
+
+                    <div class="section-header">
+                        <h2 id="conditionsTitle">Environmental Conditions</h2>
+                        <p>Demonstration sensor readings</p>
+                    </div>
+
+                    <div class="conditions-grid">
+
+                        <div class="condition-card">
+                            <h3>🌡 Temperature</h3>
+                            <p class="condition-value" id="temperature">-- °C</p>
+                            <span>Current temperature</span>
+                        </div>
+
+                        <div class="condition-card">
+                            <h3>💧 Air Humidity</h3>
+                            <p class="condition-value" id="humidity">-- %</p>
+                            <span>Air humidity level</span>
+                        </div>
+
+                        <div class="condition-card">
+                            <h3>🌱 Soil Moisture</h3>
+                            <p class="condition-value" id="soilMoisture">-- %</p>
+                            <span>Soil moisture level</span>
+                        </div>
+
+                        <div class="condition-card">
+                            <h3>🚰 Water Level</h3>
+                            <p class="condition-value" id="waterLevel">-- %</p>
+                            <span>Water tank level</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- RECENT ALERTS -->
+                <section class="alerts-section">
+
+                    <div class="section-header">
+                        <h2>Recent Alerts</h2>
+                        <p>Demonstration system notifications</p>
+                    </div>
+
+                    <div id="alertsContainer"></div>
+
+                </section>
+
+            </div>
+            <!-- END DASHBOARD PAGE -->
