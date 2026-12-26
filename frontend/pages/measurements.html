@@ -1,86 +1,85 @@
-   <!-- MEASUREMENTS PAGE -->
-            <section id="measurementsPage" class="measurements-page">
+<!-- MEASUREMENTS PAGE -->
+<section id="measurementsPage" class="measurements-page">
 
-                <div class="section-header">
-                    <h2>Environmental Measurements</h2>
-                    <p>Record and monitor agricultural sensor measurements</p>
-                </div>
+    <div class="section-header">
+        <h2>Environmental Measurements</h2>
+        <p>Record and monitor agricultural sensor measurements</p>
+    </div>
 
-                <!-- MEASUREMENT TOOLBAR -->
-                <div class="measurement-toolbar">
+    <!-- MEASUREMENT TOOLBAR -->
+    <div class="measurement-toolbar">
 
-                    <button id="addMeasurementBtn" type="button">
-                        + Add Measurement
-                    </button>
+        <button id="addMeasurementBtn" type="button">
+            + Add Measurement
+        </button>
 
-                    <select id="measurementSensorFilter" aria-label="Filter measurements by sensor">
-                        <option value="all">All Sensors</option>
-                    </select>
+        <select id="measurementSensorFilter" aria-label="Filter measurements by sensor">
+            <option value="all">All Sensors</option>
+        </select>
 
-                </div>
+    </div>
 
-                <!-- MEASUREMENTS TABLE -->
-                <div class="table-wrapper">
+    <!-- MEASUREMENTS TABLE -->
+    <div class="table-wrapper">
 
-                    <table class="measurement-table">
+        <table class="measurement-table">
 
-                        <thead>
-                            <tr>
-                                <th>Measurement ID</th>
-                                <th>Sensor</th>
-                                <th>Type</th>
-                                <th>Value</th>
-                                <th>Unit</th>
-                                <th>Timestamp</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
+            <thead>
+                <tr>
+                    <th>Measurement ID</th>
+                    <th>Sensor</th>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Unit</th>
+                    <th>Timestamp</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-                        <tbody id="measurementTableBody"></tbody>
+            <tbody id="measurementTableBody"></tbody>
 
-                    </table>
+        </table>
 
-                </div>
+    </div>
 
-                <!-- MEASUREMENT FORM -->
-                <div id="measurementFormContainer" class="measurement-form-container" hidden>
+    <!-- MEASUREMENT FORM -->
+    <div id="measurementFormContainer" class="measurement-form-container" hidden>
 
-                    <form id="measurementForm">
+        <form id="measurementForm">
 
-                        <h3>Add New Measurement</h3>
+            <h3>Add New Measurement</h3>
 
-                        <label for="measurementSensor">Select Sensor</label>
+            <label for="measurementSensor">Select Sensor</label>
 
-                        <select id="measurementSensor" required>
-                            <option value="">Select a sensor</option>
-                        </select>
+            <select id="measurementSensor" required>
+                <option value="">Select a sensor</option>
+            </select>
 
-                        <label for="measurementValue">Measurement Value</label>
+            <label for="measurementValue">Measurement Value</label>
 
-                        <input id="measurementValue" type="number" step="any" required
-                            placeholder="Enter measurement value">
+            <input id="measurementValue" type="number" step="any" required placeholder="Enter measurement value">
 
-                        <label for="measurementTimestamp">Date and Time</label>
+            <label for="measurementTimestamp">Date and Time</label>
 
-                        <input id="measurementTimestamp" type="datetime-local" required>
+            <input id="measurementTimestamp" type="datetime-local" required>
 
-                        <div class="form-actions">
+            <div class="form-actions">
 
-                            <button type="submit">
-                                Save Measurement
-                            </button>
+                <button type="submit">
+                    Save Measurement
+                </button>
 
-                            <button id="cancelMeasurementBtn" type="button">
-                                Cancel
-                            </button>
+                <button id="cancelMeasurementBtn" type="button">
+                    Cancel
+                </button>
 
-                        </div>
+            </div>
 
-                    </form>
+        </form>
 
-                </div>
+    </div>
 
-                <p id="measurementFeedback" role="status" aria-live="polite"></p>
+    <p id="measurementFeedback" role="status" aria-live="polite"></p>
 
-            </section>
-            <!-- END MEASUREMENTS PAGE -->
+</section>
+<!-- END MEASUREMENTS PAGE -->

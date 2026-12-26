@@ -1,98 +1,96 @@
+<!-- SENSOR MANAGEMENT PAGE -->
+<section id="sensorsPage" class="sensors-page">
 
+    <div class="section-header">
+        <h2>Sensor Management</h2>
+        <p>Register and manage agricultural sensors</p>
+    </div>
 
-            <!-- SENSOR MANAGEMENT PAGE -->
-            <section id="sensorsPage" class="sensors-page">
+    <!-- SENSOR TOOLBAR -->
+    <div class="sensor-toolbar">
 
-                <div class="section-header">
-                    <h2>Sensor Management</h2>
-                    <p>Register and manage agricultural sensors</p>
-                </div>
+        <button id="addSensorBtn" type="button">
+            + Add Sensor
+        </button>
 
-                <!-- SENSOR TOOLBAR -->
-                <div class="sensor-toolbar">
+        <select id="sensorFilter" aria-label="Filter sensors by type">
+            <option value="all">All Sensor Types</option>
+            <option value="Temperature">Temperature</option>
+            <option value="Air Humidity">Air Humidity</option>
+            <option value="Soil Moisture">Soil Moisture</option>
+            <option value="Water Level">Water Level</option>
+        </select>
 
-                    <button id="addSensorBtn" type="button">
-                        + Add Sensor
-                    </button>
+    </div>
 
-                    <select id="sensorFilter" aria-label="Filter sensors by type">
-                        <option value="all">All Sensor Types</option>
-                        <option value="Temperature">Temperature</option>
-                        <option value="Air Humidity">Air Humidity</option>
-                        <option value="Soil Moisture">Soil Moisture</option>
-                        <option value="Water Level">Water Level</option>
-                    </select>
+    <!-- SENSOR TABLE -->
+    <div class="table-wrapper">
 
-                </div>
+        <table class="sensor-table">
 
-                <!-- SENSOR TABLE -->
-                <div class="table-wrapper">
+            <thead>
+                <tr>
+                    <th>Sensor ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-                    <table class="sensor-table">
+            <tbody id="sensorTableBody"></tbody>
 
-                        <thead>
-                            <tr>
-                                <th>Sensor ID</th>
-                                <th>Name</th>
-                                <th>Type</th>
-                                <th>Location</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
+        </table>
 
-                        <tbody id="sensorTableBody"></tbody>
+    </div>
 
-                    </table>
+    <!-- SENSOR FORM -->
+    <div id="sensorFormContainer" class="sensor-form-container" hidden>
 
-                </div>
+        <form id="sensorForm">
 
-                <!-- SENSOR FORM -->
-                <div id="sensorFormContainer" class="sensor-form-container" hidden>
+            <h3 id="sensorFormTitle">Add Sensor</h3>
 
-                    <form id="sensorForm">
+            <input type="hidden" id="sensorId">
 
-                        <h3 id="sensorFormTitle">Add Sensor</h3>
+            <label for="sensorName">Sensor Name</label>
+            <input id="sensorName" type="text" required maxlength="80">
 
-                        <input type="hidden" id="sensorId">
+            <label for="sensorType">Sensor Type</label>
+            <select id="sensorType" required>
+                <option value="Temperature">Temperature</option>
+                <option value="Air Humidity">Air Humidity</option>
+                <option value="Soil Moisture">Soil Moisture</option>
+                <option value="Water Level">Water Level</option>
+            </select>
 
-                        <label for="sensorName">Sensor Name</label>
-                        <input id="sensorName" type="text" required maxlength="80">
+            <label for="sensorLocation">Location</label>
+            <input id="sensorLocation" type="text" required maxlength="100">
 
-                        <label for="sensorType">Sensor Type</label>
-                        <select id="sensorType" required>
-                            <option value="Temperature">Temperature</option>
-                            <option value="Air Humidity">Air Humidity</option>
-                            <option value="Soil Moisture">Soil Moisture</option>
-                            <option value="Water Level">Water Level</option>
-                        </select>
+            <label for="sensorStatus">Status</label>
+            <select id="sensorStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
 
-                        <label for="sensorLocation">Location</label>
-                        <input id="sensorLocation" type="text" required maxlength="100">
+            <div class="form-actions">
 
-                        <label for="sensorStatus">Status</label>
-                        <select id="sensorStatus">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
+                <button type="submit">
+                    Save Sensor
+                </button>
 
-                        <div class="form-actions">
+                <button id="cancelSensorBtn" type="button">
+                    Cancel
+                </button>
 
-                            <button type="submit">
-                                Save Sensor
-                            </button>
+            </div>
 
-                            <button id="cancelSensorBtn" type="button">
-                                Cancel
-                            </button>
+        </form>
 
-                        </div>
+    </div>
 
-                    </form>
+    <p id="sensorFeedback" role="status" aria-live="polite"></p>
 
-                </div>
-
-                <p id="sensorFeedback" role="status" aria-live="polite"></p>
-
-            </section>
-            <!-- END SENSOR MANAGEMENT PAGE -->
+</section>
+<!-- END SENSOR MANAGEMENT PAGE -->

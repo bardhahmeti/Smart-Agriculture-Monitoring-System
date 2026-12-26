@@ -1,70 +1,69 @@
+<!-- ALERT MANAGEMENT PAGE -->
+<section id="alertsPage" class="alerts-page">
 
-            <!-- ALERT MANAGEMENT PAGE -->
-            <section id="alertsPage" class="alerts-page">
+    <div class="section-header">
+        <h2>Alert Management</h2>
+        <p>Monitor and manage agricultural system alerts</p>
+    </div>
 
-                <div class="section-header">
-                    <h2>Alert Management</h2>
-                    <p>Monitor and manage agricultural system alerts</p>
-                </div>
+    <!-- ALERT STATISTICS -->
+    <div class="alert-stats-grid">
 
-                <!-- ALERT STATISTICS -->
-                <div class="alert-stats-grid">
+        <div class="alert-stat-card">
+            <h3>Total Alerts</h3>
+            <p id="totalAlertsCount">0</p>
+        </div>
 
-                    <div class="alert-stat-card">
-                        <h3>Total Alerts</h3>
-                        <p id="totalAlertsCount">0</p>
-                    </div>
+        <div class="alert-stat-card">
+            <h3>Active Alerts</h3>
+            <p id="activeAlertsCount">0</p>
+        </div>
 
-                    <div class="alert-stat-card">
-                        <h3>Active Alerts</h3>
-                        <p id="activeAlertsCount">0</p>
-                    </div>
+        <div class="alert-stat-card">
+            <h3>Resolved Alerts</h3>
+            <p id="resolvedAlertsCount">0</p>
+        </div>
 
-                    <div class="alert-stat-card">
-                        <h3>Resolved Alerts</h3>
-                        <p id="resolvedAlertsCount">0</p>
-                    </div>
+    </div>
 
-                </div>
+    <!-- ALERT FILTER -->
+    <div class="alert-toolbar">
 
-                <!-- ALERT FILTER -->
-                <div class="alert-toolbar">
+        <label for="alertStatusFilter">Filter by Status</label>
 
-                    <label for="alertStatusFilter">Filter by Status</label>
+        <select id="alertStatusFilter">
+            <option value="all">All Alerts</option>
+            <option value="Active">Active</option>
+            <option value="Resolved">Resolved</option>
+        </select>
 
-                    <select id="alertStatusFilter">
-                        <option value="all">All Alerts</option>
-                        <option value="Active">Active</option>
-                        <option value="Resolved">Resolved</option>
-                    </select>
+    </div>
 
-                </div>
+    <!-- ALERT TABLE -->
+    <div class="table-wrapper">
 
-                <!-- ALERT TABLE -->
-                <div class="table-wrapper">
+        <table class="alert-table">
 
-                    <table class="alert-table">
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Sensor</th>
+                    <th>Alert Type</th>
+                    <th>Message</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-                        <thead>
-                            <tr>
-                                <th>Alert ID</th>
-                                <th>Sensor</th>
-                                <th>Alert Type</th>
-                                <th>Message</th>
-                                <th>Value</th>
-                                <th>Status</th>
-                                <th>Timestamp</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
+            <tbody id="alertTableBody"></tbody>
 
-                        <tbody id="alertTableBody"></tbody>
+        </table>
 
-                    </table>
+    </div>
 
-                </div>
+    <p id="alertFeedback" role="status" aria-live="polite"></p>
 
-                <p id="alertFeedback" role="status" aria-live="polite"></p>
-
-            </section>
-            <!-- END ALERT MANAGEMENT PAGE -->
+</section>
+<!-- END ALERT MANAGEMENT PAGE -->

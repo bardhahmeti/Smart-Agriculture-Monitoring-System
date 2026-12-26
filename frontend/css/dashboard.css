@@ -101,6 +101,7 @@
 /* Responsive Dashboard */
 
 @media (max-width: 1100px) {
+
     .stats-grid,
     .conditions-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -108,6 +109,7 @@
 }
 
 @media (max-width: 700px) {
+
     .stats-grid,
     .conditions-grid {
         grid-template-columns: 1fr;
