@@ -29,7 +29,6 @@ public record SensorResponseDTO(
                 sensor.getLocation(),
                 sensor.getStatus(),
                 sensor.getCreatedAt(),
-                sensor.getUpdatedAt()
-        );
+                sensor.getUpdatedAt());
     }
 }

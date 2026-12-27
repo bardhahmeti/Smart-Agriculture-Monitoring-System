@@ -20,74 +20,83 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Handle sensor not found
-    @ExceptionHandler(SensorNotFoundException.class)
-    public ResponseEntity<Map<String, Object>> handleSensorNotFound(
-            SensorNotFoundException ex) {
-        return buildErrorResponse(
-                HttpStatus.NOT_FOUND,
-                ex.getMessage());
-    }
+        // Handle sensor not found
+        @ExceptionHandler(SensorNotFoundException.class)
+        public ResponseEntity<Map<String, Object>> handleSensorNotFound(
+                        SensorNotFoundException ex) {
+                return buildErrorResponse(
+                                HttpStatus.NOT_FOUND,
+                                ex.getMessage());
+        }
 
-    // Handle validation errors
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> handleValidationErrors(
-            MethodArgumentNotValidException ex) {
-        String message = ex.getBindingResult()
-                .getFieldErrors()
-                .stream()
-                .map(error -> error.getField() + ": " + error.getDefaultMessage())
-                .findFirst()
-                .orElse("Validation failed");
+        // Handle validation errors
+        @ExceptionHandler(MethodArgumentNotValidException.class)
+        public ResponseEntity<Map<String, Object>> handleValidationErrors(
+                        MethodArgumentNotValidException ex) {
+                String message = ex.getBindingResult()
+                                .getFieldErrors()
+                                .stream()
+                                .map(error -> error.getField() + ": " + error.getDefaultMessage())
+                                .findFirst()
+                                .orElse("Validation failed");
 
-        return buildErrorResponse(
-                HttpStatus.BAD_REQUEST,
-                message);
-    }
+                return buildErrorResponse(
+                                HttpStatus.BAD_REQUEST,
+                                message);
+        }
 
-    // Handle database connectivity failures
-    @ExceptionHandler({
-            DataAccessResourceFailureException.class,
-            CannotGetJdbcConnectionException.class
-    })
-    public ResponseEntity<Map<String, Object>> handleDatabaseFailure(
-            Exception ex) {
-        return buildErrorResponse(
-                HttpStatus.SERVICE_UNAVAILABLE,
-                "Database is temporarily unavailable. Please try again later.");
-    }
+        // Handle database connectivity failures
+        @ExceptionHandler({
+                        DataAccessResourceFailureException.class,
+                        CannotGetJdbcConnectionException.class
+        })
+        public ResponseEntity<Map<String, Object>> handleDatabaseFailure(
+                        Exception ex) {
+                return buildErrorResponse(
+                                HttpStatus.SERVICE_UNAVAILABLE,
+                                "Database is temporarily unavailable. Please try again later.");
+        }
 
-    // Handle malformed JSON requests
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<Map<String, Object>> handleMalformedJson(
-            HttpMessageNotReadableException ex) {
-        return buildErrorResponse(
-                HttpStatus.BAD_REQUEST,
-                "Invalid JSON request body");
-    }
+        // Handle malformed JSON requests
+        @ExceptionHandler(HttpMessageNotReadableException.class)
+        public ResponseEntity<Map<String, Object>> handleMalformedJson(
+                        HttpMessageNotReadableException ex) {
+                return buildErrorResponse(
+                                HttpStatus.BAD_REQUEST,
+                                "Invalid JSON request body");
+        }
 
-    // Handle unexpected errors
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, Object>> handleGeneralException(
-            Exception ex) {
-        return buildErrorResponse(
-                HttpStatus.INTERNAL_SERVER_ERROR,
-                "An unexpected error occurred");
-    }
+        // Handle invalid business arguments
+        @ExceptionHandler(IllegalArgumentException.class)
+        public ResponseEntity<Map<String, Object>> handleIllegalArgument(
+                        IllegalArgumentException ex) {
+                return buildErrorResponse(
+                                HttpStatus.BAD_REQUEST,
+                                ex.getMessage());
+        }
 
-    // Common error response format
-    private ResponseEntity<Map<String, Object>> buildErrorResponse(
-            HttpStatus status,
-            String message) {
-        Map<String, Object> body = new HashMap<>();
+        // Handle unexpected errors
+        @ExceptionHandler(Exception.class)
+        public ResponseEntity<Map<String, Object>> handleGeneralException(
+                        Exception ex) {
+                return buildErrorResponse(
+                                HttpStatus.INTERNAL_SERVER_ERROR,
+                                "An unexpected error occurred");
+        }
 
-        body.put("timestamp", LocalDateTime.now().toString());
-        body.put("status", status.value());
-        body.put("error", status.getReasonPhrase());
-        body.put("message", message);
+        // Common error response format
+        private ResponseEntity<Map<String, Object>> buildErrorResponse(
+                        HttpStatus status,
+                        String message) {
+                Map<String, Object> body = new HashMap<>();
 
-        return ResponseEntity
-                .status(status)
-                .body(body);
-    }
+                body.put("timestamp", LocalDateTime.now().toString());
+                body.put("status", status.value());
+                body.put("error", status.getReasonPhrase());
+                body.put("message", message);
+
+                return ResponseEntity
+                                .status(status)
+                                .body(body);
+        }
 }

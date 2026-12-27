@@ -40,8 +40,7 @@ public class SensorController {
     // POST /api/sensors
     @PostMapping
     public ResponseEntity<SensorResponseDTO> createSensor(
-            @Valid @RequestBody SensorRequestDTO request
-    ) {
+            @Valid @RequestBody SensorRequestDTO request) {
 
         Sensor createdSensor = sensorService.createSensor(request);
 
@@ -54,8 +53,7 @@ public class SensorController {
     @PutMapping("/{id}")
     public SensorResponseDTO updateSensor(
             @PathVariable Long id,
-            @Valid @RequestBody SensorRequestDTO request
-    ) {
+            @Valid @RequestBody SensorRequestDTO request) {
 
         Sensor updatedSensor = sensorService.updateSensor(id, request);
 
@@ -74,8 +72,7 @@ public class SensorController {
     // GET /api/sensors/type/{type}
     @GetMapping("/type/{type}")
     public List<SensorResponseDTO> getSensorsByType(
-            @PathVariable String type
-    ) {
+            @PathVariable String type) {
 
         return sensorService.getSensorsByType(type)
                 .stream()
@@ -86,8 +83,7 @@ public class SensorController {
     // GET /api/sensors/status/{status}
     @GetMapping("/status/{status}")
     public List<SensorResponseDTO> getSensorsByStatus(
-            @PathVariable String status
-    ) {
+            @PathVariable String status) {
 
         return sensorService.getSensorsByStatus(status)
                 .stream()
