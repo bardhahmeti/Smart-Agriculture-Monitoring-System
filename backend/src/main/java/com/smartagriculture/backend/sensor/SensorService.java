@@ -9,9 +9,13 @@ import java.util.List;
 public class SensorService {
 
     private final SensorRepository sensorRepository;
+    private final SensorFactory sensorFactory;
 
-    public SensorService(SensorRepository sensorRepository) {
+    public SensorService(
+            SensorRepository sensorRepository,
+            SensorFactory sensorFactory) {
         this.sensorRepository = sensorRepository;
+        this.sensorFactory = sensorFactory;
     }
 
     // Retrieve all sensors
@@ -29,10 +33,7 @@ public class SensorService {
     @Transactional
     public Sensor createSensor(SensorRequestDTO request) {
 
-        Sensor sensor = new Sensor(
-                request.name(),
-                request.sensorType(),
-                request.location());
+        Sensor sensor = sensorFactory.createSensor(request);
 
         sensor.setStatus(
                 request.status() == null ? "Active" : request.status());
